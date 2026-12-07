@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[The gap equation from the Brownian carousel]{The sine-kernel gap equation from the generator of the Brownian carousel}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Vir\'ag asked whether the Painlev\'e equation for the gap probability of the sine process can be deduced from the partial differential equation given by the generator of the Brownian carousel. We show that at $\beta=2$ the backward equation of the carousel has a bounded solution with the right boundary values that is built from a two-by-two isomonodromic system, and that this solution evaluated at angle zero is the probability $E(r)$ that an interval of length $r$ contains no point. This identifies $E$ with the tau function of the isomonodromic system, whose compatibility gives the Jimbo--Miwa--M\^ori--Sato $\sigma$-form of Painlev\'e V for $x\frac{d}{dx}\log E(2x)$. The same construction gives the generating function of the number of points in an interval. The angular variable is not eliminated autonomously: the isomonodromic system is an auxiliary input, and the generator, its boundary values and the stopped phase diffusion identify the solution.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $E(r)$ be the probability that the sine process with intensity $1/(2\pi)$, the bulk limit of the eigenvalues of the Gaussian unitary ensemble, has no point in an interval of length $r$. Jimbo, Miwa, M\^ori and Sato showed that $\sigma(x)=x\frac{d}{dx}\log E(2x)$ satisfies
+\begin{equation}\label{eq:sigma}
+ (x\sigma'')^2+4(x\sigma'-\sigma)\big(x\sigma'-\sigma+(\sigma')^2\big)=0
+\end{equation}
+\cite{JMMS80}; see also Tracy and Widom~\cite{TW93}. Valk\'o and Vir\'ag described the sine-$\beta$ processes for all $\beta>0$ through a stochastic differential equation for a phase, the Brownian carousel~\cite{VV09}, and Vir\'ag asked whether the gap Painlev\'e equation can be deduced from the partial differential equation (PDE) given by the generator of the carousel~\cite[Section~15, Question~9]{Vir14}. For the soft edge, Bloemendal and Vir\'ag~\cite{BV13} checked that the function built from the Painlev\'e II Lax pair, multiplied by the Tracy--Widom distribution, solves the PDE given by the generator of their edge diffusion (and similarly at $\beta=4$); Rumanov treated the hard edge in the same way~\cite{Rum14}, see also~\cite{Rum15,GIKM16}. This paper gives the bulk analogue.
+
+At $\beta=2$ the carousel reduces to one phase $\theta(v)$, $v\ge0$, solving
+\[
+ d\theta=\tfrac12R(v)\,dv+2\sin(\theta/2)\,dW(v),\qquad \theta(0)=0,\qquad R(v)=re^{-v/2},
+\]
+and the number $N(r)$ of points of the sine process in an interval of length $r$ has the law of $\lim_{v\to\infty}\theta(v)/(2\pi)$, the terminal winding~\cite[equation~(3) and Proposition~4]{VV09}; at $\beta=2$ the sine-$\beta$ process is the determinantal sine process~\cite[Theorem~1]{VV09},~\cite[Theorem~3.1.1]{AGZ10}. The total drift is $r$, consistent with $\E N(r)=r/(2\pi)$~\cite[Proposition~9(vii)]{VV09}. The generator acting on functions $F(R,\theta)$ is
+\[
+ G=-\tfrac R2\partial_R+\tfrac R2\partial_\theta+(1-\cos\theta)\partial_{\theta\theta},
+\]
+and $E(r)=F(r,0)$ for the solution of $GF=0$ on $(0,\infty)\times(0,2\pi)$ with $F(0,\theta)=1-\theta/(2\pi)$ and $F(R,2\pi)=0$ (the condition at $R=0$ is a boundary value approached as $v\to\infty$, since $R(v)\to0$), provided such a bounded solution exists and the stopped diffusion can be controlled. We construct this solution and derive~\eqref{eq:sigma} from it.
+
+\begin{theorem}\label{thm:main}
+There is a bounded continuous function $F$ on $[0,\infty)\times[0,2\pi]$ with $GF=0$ on $(0,\infty)\times(0,2\pi)$, $F(0,\theta)=1-\theta/(2\pi)$ and $F(R,2\pi)=0$, and $F(r,0)=E(r)$ for every $r\ge0$. It is the only bounded continuous function on $[0,\infty)\times[0,2\pi]$ that is $C^{1,2}$ on $(0,\infty)\times(0,2\pi)$, satisfies $GF=0$ there and has these values at $R=0$ and at $\theta=2\pi$. It has the form $F(r,0)=\tau(ir)$, where $\tau$ is the tau function of the two-by-two system~\eqref{eq:lax}, and $\sigma(x)=x\frac d{dx}\log E(2x)$ satisfies~\eqref{eq:sigma} with $\sigma(x)=-x/\pi-x^2/\pi^2+O(x^3)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+For $0\le w\le1$, the same construction with jump $I+(1-w)N$ gives a bounded continuous function $F$ with $GF=0$ on $(0,\infty)\times(0,2\pi)$, $F(0,\theta)=1-(1-w)\theta/(2\pi)$ and $F(R,2\pi)=wF(R,0)$, and $F(r,0)=\E[w^{N(r)}]=\det(I-(1-w)K_r)$, where $K_r$ is the sine kernel $\sin(r(x-y)/2)/(\pi(x-y))$ on $[0,1]$. Equation~\eqref{eq:sigma} holds with $E$ replaced by $\E[w^{N(r)}]$.
+\end{theorem}
+
+The steps are as follows. Section~\ref{sec:coords} rewrites $GF=0$ in a complex coordinate. Section~\ref{sec:matrix} builds the matrix $\Phi$ from the integrable kernel by the method of Its, Izergin, Korepin and Slavnov~\cite{IIKS90}, and Section~\ref{sec:scalar} shows that one entry of $\Phi$, multiplied by the tau function, solves the backward equation. Section~\ref{sec:glue} glues two entries across the angle $\pi$ to meet the boundary conditions, Section~\ref{sec:verify} identifies the value at angle zero with the gap probability by stopping the diffusion, and Section~\ref{sec:painleve} derives~\eqref{eq:sigma} from the compatibility of the system.
+
+\begin{remark}\label{rem:scope}
+The two-by-two system is an external input: Theorem~\ref{thm:main} is not an elimination of the angular variable by formal consequences of the generator alone. Converting an isomonodromic pair into a scalar parabolic equation is part of the quantum Painlev\'e--Calogero correspondence~\cite{Sul08,Nag04,ZZ12}. What is specific here is the identification with the carousel: the two continued entries, their angular boundary values, and the stopped phase diffusion.
+\end{remark}
+
+\section{The backward equation in a complex coordinate}\label{sec:coords}
+
+Put $u=\cot(\theta/2)$, so that $u=+\infty$ at $\theta=0$ and $u=-\infty$ at $\theta=2\pi$, and $z=(1+iu)/2$, $t=ir$, $D=z(z-1)$. A direct computation shows that $rF_r=(1+u^2)F_{uu}+[2u-r(1+u^2)/2]F_u$ is the equation $GF=0$ written in $(R,u)$ at $R=r$, and that in $(t,z)$ it reads
+\begin{equation}\label{eq:back}
+ tF_t=DF_{zz}+(2z-1+tD)F_z .
+\end{equation}
+
+\section{The matrix problem}\label{sec:matrix}
+
+Write $S=\operatorname{diag}(1,-1)$, $f(y)=(e^{ty/2},e^{-ty/2})^T$ and $g(y)=(e^{-ty/2},-e^{ty/2})^T/(2\pi i)$. On $L^2[0,1]$ let $K_t$ have kernel $f(x)^Tg(y)/(x-y)$, continued on the diagonal. At $t=ir$ this is the sine kernel $\sin(r(x-y)/2)/(\pi(x-y))$, the compression to $[0,1]$ of the Fourier projection onto $[-r/2,r/2]$. It is a positive contraction, and $1$ is not an eigenvalue: an eigenfunction would have bounded support and bounded Fourier support. So $I-K_t$ is invertible for $t\in i[0,\infty)$, and in a complex neighbourhood of each such point. Put $U=(I-K_t)^{-1}f$ and
+\begin{equation}\label{eq:Y}
+ Y(z)=I-\int_0^1\frac{U(y)g(y)^T}{y-z}\,dy .
+\end{equation}
+The functions $U$ extend to entire functions through $U=f+K_tU$, and the entries of $Y$ have at most logarithmic singularities at $0$ and $1$. Since $g(x)^Tf(x)=0$, the integral equation gives $Y_\pm(x)f(x)=U(x)$, so $Y_+=Y_-(I-2\pi ifg^T)$ on $(0,1)$, with $+$ the upper side. Hence $\Phi=Y\exp(tzS/2)$ satisfies
+\begin{equation}\label{eq:jump}
+ \Phi_+=\Phi_-J,\qquad J=\begin{pmatrix}0&1\\-1&2\end{pmatrix},\qquad N=J-I,\quad N^2=0.
+\end{equation}
+The determinant of $Y$ has no jump, removable endpoint singularities and limit one at infinity, so $\det Y=\det\Phi=1$. With $\ell(z)=(2\pi i)^{-1}\int_0^1dy/(y-z)$, which has $\ell_+-\ell_-=1$ and $\ell'=1/(2\pi iD)$, the matrix $M=\Phi(I-\ell N)$ is holomorphic across $(0,1)$ by~\eqref{eq:jump} and at the endpoints by removability of logarithmic growth, analytically in $t$. So $\Phi=M(I+\ell N)$: the finite poles of $\Phi_z\Phi^{-1}$ are simple poles at $0$ and $1$ with nilpotent residues, and $\Phi_t\Phi^{-1}$ is entire in $z$.
+
+\section{The scalar equation}\label{sec:scalar}
+
+From $Y=I+Y_1/z+O(z^{-2})$ and Liouville's theorem,
+\begin{equation}\label{eq:lax}
+ L=\Phi_z\Phi^{-1}=\frac{tS}2+\frac Az+\frac B{z-1},\qquad \Phi_t\Phi^{-1}=\frac{zS}2+C,
+\end{equation}
+with $A^2=B^2=0$, $A+B=tC$, and $C=[Y_1,S]/2$ off-diagonal. Put $H(t)=tB_{11}+\tr(AB)$. At $t=0$, $\Phi=I+\ell N$, so $A=-N/(2\pi i)$, $B=N/(2\pi i)$ and $H(0)=0$. Define $\tau$ by $\tau(0)=1$ and $\tau'/\tau=H(t)/t$; it is analytic and nonvanishing near each point of $i[0,\infty)$.
+
+\begin{lemma}\label{lem:scalar}
+For either column $\psi$ of $\Phi$, the function $\tau e^{-tz/2}\psi_1$ solves~\eqref{eq:back}.
+\end{lemma}
+
+\begin{proof}
+Since $L$ is traceless, $L^2$ is scalar, and $A^2=B^2=0$ with $A_{11}=-B_{11}$ give $DL^2=(t^2D/4+H)I$. Also $(DL)_z=t(2z-1)S/2+A+B$. In the first row of $(D\psi_z)_z=[DL^2+(DL)_z]\psi$, replace $(A+B)\psi$ by $t\psi_t-tzS\psi/2$. Conjugating the resulting scalar equation by $e^{-tz/2}$ gives, for $h=e^{-tz/2}\psi_1$,
+\[
+ th_t=Dh_{zz}+(2z-1+tD)h_z-Hh,
+\]
+and $\tau h$ solves~\eqref{eq:back} since $t\tau'=H\tau$.
+\end{proof}
+
+\section{Gluing across the angle $\pi$}\label{sec:glue}
+
+For $0<\theta<\pi$ (upper half-plane in $z$) put $F=\tau e^{-tz/2}\Phi_{11}=\tau Y_{11}$, and for $\pi<\theta<2\pi$ (lower half-plane) put $F=-\tau e^{-tz/2}\Phi_{12}=-\tau e^{-tz}Y_{12}$. Since the first column of $J$ is $(0,-1)^T$, these are continuations of one analytic function across $(0,1)$, so the derivatives in~\eqref{eq:back} agree at $\theta=\pi$. As $\theta\downarrow0$ the upper value tends to $\tau$. As $\theta\uparrow2\pi$ the lower value tends to $0$, since $Y_{12}=O(1/|z|)$ and $|e^{-tz}|=e^{ru/2}\le1$ there. These limits are uniform for $r$ in compact subsets of $[0,\infty)$, so $F$ is bounded and continuous on closed rectangles. At $t=0$, $Y=I+\ell N$ and $\ell=\theta/(2\pi)$ in the upper half and $\theta/(2\pi)-1$ in the lower half along the line $\operatorname{Re}z=1/2$, so both formulas give $F(0,\theta)=1-\theta/(2\pi)$.
+
+\section{The stopped diffusion}\label{sec:verify}
+
+Let $T$ be the first time $\theta$ hits $2\pi$. With $u=\cot(\theta/2)$ we have $z=1/(1-e^{i\theta})$ exactly, so $1/z=1-e^{i\theta}$; since $Y$ is holomorphic at $z=\infty$, the formula $F=\tau Y_{11}$ defines a real-analytic function of $(R,\theta)$ on $(0,\infty)\times(-\pi,\pi)$, and $GF=0$ there by analytic continuation from $0<\theta<\pi$, since the coefficients of $G$ are analytic in $\theta$. The phase does not drop below $0$~\cite[Proposition~9(iii)]{VV09}, so It\^o's formula applies from $v=0$, with localisation only at the exit times from $[0,2\pi-1/n]$, and $F(R(v),\theta(v))$ stopped at $T$ is a bounded local martingale, hence a martingale; its value at $T$ is the boundary value $0$. The martingale part $M=\theta(\cdot\wedge T)-\int_0^{\cdot\wedge T}\frac12R\,dv$ of the stopped phase takes values in $[-r,2\pi]$. A bounded continuous local martingale is an $L^2$-bounded martingale, so it converges almost surely and $\E\langle M\rangle_\infty<\infty$~\cite[Chapter~IV, \S1]{RY99}. On $\{T=\infty\}$ this gives $\int_0^\infty4\sin^2(\theta/2)\,dv<\infty$ and convergence of $\theta$, so the angle converges to $0$ or $2\pi$; see also~\cite[Proposition~9(iv)]{VV09}. On $\{T<\infty\}$ the phase never returns below $2\pi$~\cite[Proposition~9(iii)]{VV09}. Thus the terminal value of the stopped process is the indicator that the terminal winding is zero, which by~\cite[Proposition~4]{VV09} has probability $E(r)$. By bounded convergence,
+\begin{equation}\label{eq:id}
+ E(r)=F(r,0)=\tau(ir).
+\end{equation}
+Running the same argument from an arbitrary starting point $(R,\theta)$ shows that $F(R,\theta)\in[0,1]$ is the probability, for the phase started at $(R,\theta)$, that the terminal winding is $0$, so $F$ is bounded on $[0,\infty)\times[0,2\pi]$; here the phase started at $\theta\ge0$ stays nonnegative by comparison with the solution $\theta\equiv0$ of the driftless equation, as in the proof of~\cite[Proposition~9(iii)]{VV09}. For uniqueness, note that for $R>0$ the phase started in $(0,2\pi)$ never reaches $0$: on $[0,V]$ its drift is at least $a=\frac12Re^{-V/2}$, so by comparison it dominates the solution of $d\hat\theta=a\,dv+2\sin(\hat\theta/2)\,dW$ with the same starting point, whose scale density $\exp(a\cot(\hat\theta/2))$ is not integrable at $0$. If $\tilde F$ is bounded and continuous on $[0,\infty)\times[0,2\pi]$, is $C^{1,2}$ on $(0,\infty)\times(0,2\pi)$ with $G\tilde F=0$ there, and has the same values at $R=0$ and at $\theta=2\pi$, then It\^o's formula with localisation at the exit times from $[1/n,2\pi-1/n]$ and the argument above show that $\tilde F(R,\theta)$ is the probability, for the phase started at $(R,\theta)$, that the terminal winding is $0$, that is, $\tilde F(R,\theta)=F(R,\theta)$ in the interior, and hence everywhere by continuity.
+
+\section{The Painlev\'e equation}\label{sec:painleve}
+
+\begin{proposition}\label{prop:det}
+$\tau(t)=\det(I-K_t)$ on $i[0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Let $Y_2$ be the coefficient of $z^{-2}$ in $Y$. The diagonal of the coefficient of $z^{-2}$ in $L=Y_zY^{-1}+\frac t2YSY^{-1}$ gives $B_{11}=-(Y_1)_{11}+t(Y_1)_{12}(Y_1)_{21}$, and $\tr(AB)=\frac12\tr((A+B)^2)=t^2C_{12}C_{21}=-t^2(Y_1)_{12}(Y_1)_{21}$. Hence $H/t=-(Y_1)_{11}$. On the other hand $\partial_tK_t(x,y)=\frac12f(x)^TSg(y)$, the sum of the rank-one kernels $e^{\pm t(x-y)/2}/(4\pi i)$, so $\partial_t\log\det(I-K_t)=-\frac12\tr(Y_1S)=-(Y_1)_{11}$, using $\tr Y_1=0$ and the $z^{-1}$ coefficient of~\eqref{eq:Y}; the family is analytic in trace norm since the kernel is entire in $t$ and smooth on $[0,1]^2$. Both sides equal $1$ at $t=0$, since $K_0=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The compatibility of~\eqref{eq:lax}, $L_t-(zS/2+C)_z+[L,zS/2+C]=0$, gives $A'=[C,A]$ and $B'=[S/2+C,B]$. Differentiating $H=tB_{11}+\tr(AB)$, the terms $[A,B]_{11}$ and $\tr(A[S/2,B])=-[A,B]_{11}$ cancel and $H'=B_{11}$. Write $h=H'$, so $A_{11}=-h$ and $B_{11}=h$, and $a=A_{12}$, $b=A_{21}$, $c=B_{12}$, $d=B_{21}$. Nilpotence gives $ab=cd=-h^2$, and
+\[
+ tH''=ad-bc,\qquad H-tH'=-2h^2+ad+bc,
+\]
+so $(tH'')^2=(H-tH')(H-tH'+4(H')^2)$. With $t=2ix$,~\eqref{eq:id} identifies $H(2ix)$ with $\sigma(x)$, and this equation becomes~\eqref{eq:sigma}. The initial terms follow from the determinant formula of Proposition~\ref{prop:det}: $\det(I-K_{ir})=1-\tr K_{ir}+O(r^3)=1-r/(2\pi)+O(r^3)$: the second-order term is $\frac12[(\tr K)^2-\tr K^2]=O(r^4)$ because the $2\times2$ minor satisfies $K(x,x)K(y,y)-K(x,y)^2=(r/2\pi)^2r^2(x-y)^2/12+O(r^6)$, and by Hadamard's inequality the terms of order $k\ge3$ are $O(r^k)$. Hence $\log E(2x)=-x/\pi-x^2/(2\pi^2)+O(x^3)$ and $\sigma(x)=-x/\pi-x^2/\pi^2+O(x^3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Fix $0\le w\le1$ and $\alpha=1-w$. Replace $g$ by $\alpha g$ and $K_t$ by $\alpha K_t$. The jump becomes $I+\alpha N$, Lemma~\ref{lem:scalar} is unchanged, and the first column above the cut continues as $w$ times the first column minus $\alpha$ times the second below. After the same gauge and multiplication by $\tau$, the angular limits are $F(r,0)=\tau$ and $F(r,2\pi)=w\tau$, and $F(0,\theta)=1-\alpha\theta/(2\pi)$. On the $k$th full turn extend $F$ by $w^kF(r,\theta-2\pi k)$; the boundary relation makes this continuous, and the extension solves $GF=0$ on each strip because the coefficients of $G$ are $2\pi$-periodic in $\theta$ (the sign change of $\sin(\theta/2)$ affects only the stochastic equation). Successive turns are crossed only once~\cite[Proposition~9(iii)]{VV09}. Applying the stopped argument of Section~\ref{sec:verify} on successive turns (finitely many on compact time intervals along each path), stopping after $m$ turns and letting $m\to\infty$ (for $w<1$ the contribution of $\{N\ge m\}$ is at most $w^m\sup|\tau|$, and for $w=1$, $F\equiv1$), the terminal winding theorem gives $\tau(ir)=\E[w^{N(r)}]$. The proof of Proposition~\ref{prop:det} with $\alpha K_t$ gives $\tau=\det(I-\alpha K_t)$, and Section~\ref{sec:painleve} applies verbatim; it gives $\sigma(x)=-\alpha x/\pi-\alpha^2x^2/\pi^2+O(x^3)$. Started from an arbitrary point $(R,\theta)$, the same argument gives $F(R,\theta)=\E_{(R,\theta)}[w^{N}]\in[0,1]$, with $N$ the terminal winding, so $F$ is bounded.
+\end{proof}
+
+\begin{remark}
+The determinant formula of Proposition~\ref{prop:det} is classical~\cite{JMMS80,TW93}; here it is recovered after the probability has been identified through the generator, and is used only for the initial terms of $\sigma$ and for the determinant expression in Theorem~\ref{thm:count}.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code were used.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The carousel and its terminal winding theorem are due to Valk\'o and Vir\'ag~\cite{VV09}, the question to Vir\'ag~\cite{Vir14}, the gap equation and the determinant formula to Jimbo, Miwa, M\^ori and Sato~\cite{JMMS80}, and the integrable-kernel method to Its, Izergin, Korepin and Slavnov~\cite{IIKS90}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AGZ10}
+G.~W.~Anderson, A.~Guionnet and O.~Zeitouni,
+\emph{An Introduction to Random Matrices},
+Cambridge Stud.\ Adv.\ Math.\ \textbf{118}, Cambridge University Press, Cambridge, 2010. \url{https://doi.org/10.1017/CBO9780511801334}
+
+\bibitem{BV13}
+A.~Bloemendal and B.~Vir\'ag,
+\emph{Limits of spiked random matrices I},
+Probab.\ Theory Related Fields \textbf{156} (2013), 795--825. \url{https://doi.org/10.1007/s00440-012-0443-2}
+
+\bibitem{GIKM16}
+T.~Grava, A.~Its, A.~Kapaev and F.~Mezzadri,
+\emph{On the Tracy--Widom$_\beta$ distribution for $\beta=6$},
+SIGMA \textbf{12} (2016), 105. \url{https://doi.org/10.3842/SIGMA.2016.105}
+
+\bibitem{IIKS90}
+A.~R.~Its, A.~G.~Izergin, V.~E.~Korepin and N.~A.~Slavnov,
+\emph{Differential equations for quantum correlation functions},
+Internat.\ J.\ Modern Phys.\ B \textbf{4} (1990), 1003--1037. \url{https://doi.org/10.1142/S0217979290000504}
+
+\bibitem{JMMS80}
+M.~Jimbo, T.~Miwa, Y.~M\^ori and M.~Sato,
+\emph{Density matrix of an impenetrable Bose gas and the fifth Painlev\'e transcendent},
+Phys.\ D \textbf{1} (1980), 80--158. \url{https://doi.org/10.1016/0167-2789(80)90006-8}
+
+\bibitem{Nag04}
+H.~Nagoya,
+\emph{Quantum Painlev\'e systems of type $A_l^{(1)}$},
+Internat.\ J.\ Math.\ \textbf{15} (2004), 1007--1031. \url{https://doi.org/10.1142/S0129167X0400265X}
+
+\bibitem{RY99}
+D.~Revuz and M.~Yor,
+\emph{Continuous Martingales and Brownian Motion},
+3rd ed., Grundlehren Math.\ Wiss.\ \textbf{293}, Springer, Berlin, 1999. \url{https://doi.org/10.1007/978-3-662-06400-9}
+
+\bibitem{Rum14}
+I.~Rumanov,
+\emph{Hard edge for $\beta$-ensembles and Painlev\'e III},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2014} (2014), no.~23, 6576--6617. \url{https://doi.org/10.1093/imrn/rnt170}
+
+\bibitem{Rum15}
+I.~Rumanov,
+\emph{Classical integrability for beta-ensembles and general Fokker--Planck equations},
+J.\ Math.\ Phys.\ \textbf{56} (2015), 013508. \url{https://doi.org/10.1063/1.4906067}
+
+\bibitem{Sul08}
+B.~I.~Suleimanov,
+\emph{``Quantizations'' of the second Painlev\'e equation and the problem of the equivalence of its $L$-$A$ pairs},
+Theoret.\ and Math.\ Phys.\ \textbf{156} (2008), 1280--1291. \url{https://doi.org/10.1007/s11232-008-0106-8}
+
+\bibitem{TW93}
+C.~A.~Tracy and H.~Widom,
+\emph{Introduction to random matrices},
+in: Geometric and Quantum Aspects of Integrable Systems (G.~F.~Helminck, ed.), Lecture Notes in Phys.\ \textbf{424}, Springer, Berlin, 1993, 103--130. \url{https://doi.org/10.1007/BFb0021444}
+
+\bibitem{VV09}
+B.~Valk\'o and B.~Vir\'ag,
+\emph{Continuum limits of random matrices and the Brownian carousel},
+Invent.\ Math.\ \textbf{177} (2009), 463--508. \url{https://doi.org/10.1007/s00222-009-0180-z}
+
+\bibitem{Vir14}
+B.~Vir\'ag,
+\emph{Operator limits of random matrices},
+in: Proceedings of the International Congress of Mathematicians, Seoul 2014, Vol.~IV, Kyung Moon Sa, Seoul, 2014, 247--272; arXiv:1804.06953.
+
+\bibitem{ZZ12}
+A.~Zabrodin and A.~Zotov,
+\emph{Quantum Painlev\'e--Calogero correspondence},
+J.\ Math.\ Phys.\ \textbf{53} (2012), no.~7, 073507. \url{https://doi.org/10.1063/1.4732532}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
