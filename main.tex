@@ -139,6 +139,14 @@ Fix $0\le w\le1$ and $\alpha=1-w$. Replace $g$ by $\alpha g$ and $K_t$ by $\alph
 The determinant formula of Proposition~\ref{prop:det} is classical~\cite{JMMS80,TW93}; here it is recovered after the probability has been identified through the generator, and is used only for the initial terms of $\sigma$ and for the determinant expression in Theorem~\ref{thm:count}.
 \end{remark}
 
+\section*{Open problems}
+\begin{enumerate}
+\item Can~\eqref{eq:sigma} be derived from the backward equation $GF=0$ and its boundary values alone, without an isomonodromic system as input? Theorem~\ref{thm:main} answers Vir\'ag's question~\cite[Section~15, Question~9]{Vir14} in the sense of~\cite{BV13}, by checking that a function built from a known Lax pair solves the equation; the angular variable is not eliminated by consequences of $G$ (Remark~\ref{rem:scope}).
+\item For $\beta=1$ and $\beta=4$ the bulk gap probabilities also have Painlev\'e descriptions, through Fredholm determinants of the even and odd parts of the sine kernel~\cite{For10}. Can these be obtained from the backward equation of the carousel at these $\beta$, whose generator is $-\frac R2\partial_R+\frac R2\partial_\theta+\frac2\beta(1-\cos\theta)\partial_{\theta\theta}$, as Bloemendal and Vir\'ag did at the soft edge for $\beta=4$~\cite{BV13}? This is Vir\'ag's question~\cite[Section~15, Question~9]{Vir14} at these $\beta$, and the construction here uses the two-by-two system of the determinantal kernel at $\beta=2$; for other $\beta$ no Painlev\'e equation for the bulk gap is known.
+\item Does the same route give the joint law of the counts in two disjoint intervals, a Fredholm determinant on two intervals governed by the deformation equations of Jimbo, Miwa, M\^ori and Sato~\cite{JMMS80}? On the carousel side this needs the joint diffusion of the phases for two values of $\lambda$, driven by one complex Brownian motion~\cite{VV09}, whose generator has two angular variables. Theorem~\ref{thm:count} changes only the jump on one interval and the boundary relation of one phase.
+\item Is $F(R,\theta)$ for $0<\theta<2\pi$ the gap probability of a natural point process, for instance a spectrum with a rotated boundary condition? Section~\ref{sec:verify} identifies it as the probability that the phase started at $(R,\theta)$ has terminal winding zero. The construction already gives a Fredholm formula: for $0<\theta<\pi$, the identity $\det(I-K-a\otimes b)=\det(I-K)(1-\langle b,(I-K)^{-1}a\rangle)$ applied to~\eqref{eq:Y} gives $F=\det\big(I-K_t-f_1(x)g_1(y)/(y-z)\big)$ with $z=1/(1-e^{i\theta})$.
+\end{enumerate}
+
 \section*{Acknowledgments and funding}
 
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
@@ -239,6 +247,8 @@ J.\ Math.\ Phys.\ \textbf{53} (2012), no.~7, 073507. \url{https://doi.org/10.106
 \bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
 research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
 Zenodo, doi:10.5281/zenodo.24150837.
+
+\bibitem{For10} P.~J.~Forrester, \emph{Log-Gases and Random Matrices}, London Math.\ Soc.\ Monographs Ser.\ \textbf{34}, Princeton University Press, Princeton, NJ, 2010. \url{https://doi.org/10.1515/9781400835416}
 
 \end{thebibliography}
 
